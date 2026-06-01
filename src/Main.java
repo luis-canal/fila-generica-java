@@ -1,40 +1,36 @@
 public class Main {
     public static void main(String[] args) {
-        IO.println("=== Fila de Clientes ===");
         Fila<Cliente> filaClientes = new Fila<>();
-        filaClientes.adicionar(new Cliente("Maria", "123.456.789-00"));
-        filaClientes.adicionar(new Cliente("João", "987.654.321-00"));
-        imprimirFila(filaClientes);
-        IO.println("Primeiro cliente: " + filaClientes.primeiro());
-        IO.println("Removendo próximo cliente: " + filaClientes.proximo());
-        imprimirFila(filaClientes);
-        IO.println("Quantidade de clientes: " + filaClientes.quantidade());
+        testarFila("=== Fila de Clientes ===", filaClientes,
+                new Cliente("Maria", "123.456.789-00"),
+                new Cliente("João", "987.654.321-00"));
 
-        IO.println();
-        IO.println("=== Fila de Chamados ===");
+        System.out.println();
         Fila<Chamado> filaChamados = new Fila<>();
-        filaChamados.adicionar(new Chamado(101, "Erro no login"));
-        filaChamados.adicionar(new Chamado(102, "Falha no pagamento"));
-        imprimirFila(filaChamados);
-        IO.println("Primeiro chamado: " + filaChamados.primeiro());
-        IO.println("Removendo próximo chamado: " + filaChamados.proximo());
-        imprimirFila(filaChamados);
-        IO.println("Quantidade de chamados: " + filaChamados.quantidade());
+        testarFila("=== Fila de Chamados ===", filaChamados,
+                new Chamado(101, "Erro no login"),
+                new Chamado(102, "Falha no pagamento"));
 
-        IO.println();
-        IO.println("=== Fila de Pedidos ===");
+        System.out.println();
         Fila<Pedido> filaPedidos = new Fila<>();
-        filaPedidos.adicionar(new Pedido(201, 150.75));
-        filaPedidos.adicionar(new Pedido(202, 345.40));
-        imprimirFila(filaPedidos);
-        IO.println("Primeiro pedido: " + filaPedidos.primeiro());
-        IO.println("Removendo próximo pedido: " + filaPedidos.proximo());
-        imprimirFila(filaPedidos);
-        IO.println("Quantidade de pedidos: " + filaPedidos.quantidade());
+        testarFila("=== Fila de Pedidos ===", filaPedidos,
+                new Pedido(201, 150.75),
+                new Pedido(202, 345.40));
+    }
+
+    private static <T> void testarFila(String titulo, Fila<T> fila, T primeiro, T segundo) {
+        System.out.println(titulo);
+        fila.adicionar(primeiro);
+        fila.adicionar(segundo);
+        imprimirFila(fila);
+        System.out.println("Primeiro elemento: " + fila.primeiro());
+        System.out.println("Removendo próximo elemento: " + fila.proximo());
+        imprimirFila(fila);
+        System.out.println("Quantidade de elementos: " + fila.quantidade());
     }
 
     private static <T> void imprimirFila(Fila<T> fila) {
-        IO.println("Listando elementos da fila:");
+        System.out.println("Listando elementos da fila:");
         fila.listar();
     }
 }
