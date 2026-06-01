@@ -1,3 +1,6 @@
+Nome: Luis Eduardo Brescansin Canal
+RA: 1137999
+
 ### 1) Qual a vantagem de utilizar uma única classe genérica Fila em vez de criar classes específicas?
 Essa única classe evita duplicação de código e permite utilizar a mesma implementação para diferentes tipos, desde clientes até chamados e pedidos.
 
